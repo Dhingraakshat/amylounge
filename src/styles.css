@@ -82,6 +82,10 @@ h1, h2, p { margin-top: 0; }
 .section-heading h2, .alerts-panel h2 { margin: 0; font: 400 20px Georgia, serif; }
 .qr-sparkle { color: var(--pink-light); font-size: 24px; }
 .qr-frame { width: 210px; height: 210px; display: grid; place-items: center; margin: 0 auto; border: 1px solid #ffffff1a; border-radius: 21px; background: white; box-shadow: 0 12px 35px #0008; }
+.card-id-row { display: flex; justify-content: center; align-items: center; gap: 9px; max-width: 100%; margin: 12px auto 0; }
+.card-id-value { min-width: 0; overflow-wrap: anywhere; color: #918990; font: 9px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; user-select: all; }
+.copy-id-button { flex: 0 0 auto; border: 1px solid #674052; border-radius: 8px; padding: 6px 9px; color: #e5b5cc; background: #241720; font-size: 9px; }
+.copy-id-status { min-height: 12px; margin: 4px 0 0; color: #fda4af; font-size: 9px; text-align: center; }
 .qr-caption { margin: 11px 0 0; font-size: 11px; text-align: center; }
 .alerts-panel { padding: 17px; border: 1px solid var(--line); border-radius: 19px; background: linear-gradient(145deg, #171417, #111011); }
 .alerts-copy { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }

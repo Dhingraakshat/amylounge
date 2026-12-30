@@ -126,6 +126,7 @@ function CardPage({ id }: { id: string }) {
   const [pushBusy, setPushBusy] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [pushError, setPushError] = useState('');
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
 
   const loadCard = useCallback(async () => {
     try {
@@ -240,6 +241,15 @@ function CardPage({ id }: { id: string }) {
     }
   };
 
+  const copyCardId = async () => {
+    try {
+      await navigator.clipboard.writeText(id);
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('error');
+    }
+  };
+
   if (missing) return <main className="app-shell"><BrandHeader /><section className="empty-state"><span className="brand-mark">A</span><h1>Card not found</h1><p className="muted">{pushError || 'This card may have been deleted. Start a fresh card whenever you’re ready.'}</p><button className="button button-pink" onClick={() => window.location.replace('/')}>Start a new card</button></section><Footer onPrivacy={() => setPrivacyOpen(true)} />{privacyOpen && <PrivacyModal onClose={() => setPrivacyOpen(false)} />}</main>;
   if (!card) return <main className="app-shell"><BrandHeader /><section className="loading-state">{error ? <><p className="error-text">{error}</p><button className="button button-quiet" onClick={() => void loadCard()}>Try again</button></> : <p className="muted">Loading your card…</p>}</section></main>;
   const full = card.stamps >= card.max_stamps;
@@ -266,6 +276,11 @@ function CardPage({ id }: { id: string }) {
       <section className="qr-panel">
         <div className="section-heading"><div><p className="eyebrow">YOUR PERSONAL PASS</p><h2>Show us your card</h2></div><span className="qr-sparkle">✧</span></div>
         <div className="qr-frame"><QRCodeSVG value={shareUrl} size={184} level="H" includeMargin fgColor="#151215" bgColor="#ffffff" /></div>
+        <div className="card-id-row">
+          <code className="card-id-value">{card.id}</code>
+          <button className="copy-id-button" onClick={() => void copyCardId()}>{copyStatus === 'copied' ? 'Copied' : 'Copy ID'}</button>
+        </div>
+        <p className="copy-id-status" aria-live="polite">{copyStatus === 'error' ? 'Copy unavailable — select the ID to copy it manually.' : ''}</p>
         <p className="muted qr-caption">Let your server scan this code to add a stamp.</p>
       </section>
 
