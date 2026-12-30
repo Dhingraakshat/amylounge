@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/card/:id", "destination": "/" },
+    { "source": "/admin", "destination": "/" }
+  ]
+}
