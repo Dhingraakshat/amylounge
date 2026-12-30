@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { onlyMethod, reportFailure, requireAdmin, supabase } from '../_lib';
+import { onlyMethod, reportFailure, requireAdmin, supabase } from '../_lib.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!onlyMethod(req, res, 'GET') || !requireAdmin(req, res)) return;

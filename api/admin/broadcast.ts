@@ -1,1 +1,1 @@
-export { default } from '../push/send';
+export { default } from '../push/send.js';
