@@ -347,7 +347,13 @@ function AdminPage() {
     void import('html5-qrcode').then(async ({ Html5Qrcode }) => {
       if (!mounted) return;
       scanner = new Html5Qrcode('amy-qr-reader');
-      await scanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 240, height: 240 } },
+      await scanner.start({ facingMode: 'environment' }, {
+        fps: 10,
+        qrbox: (viewfinderWidth, viewfinderHeight) => {
+          const size = Math.floor(Math.min(viewfinderWidth, viewfinderHeight) * 0.7);
+          return { width: size, height: size };
+        },
+      },
         (decoded) => {
           if (!mounted || !getCardId(decoded)) return;
           scanner?.pause(true);

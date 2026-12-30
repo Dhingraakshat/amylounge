@@ -121,8 +121,8 @@ h1, h2, p { margin-top: 0; }
 .admin-panel > .eyebrow { margin-bottom: 7px; }
 .admin-panel > h2 { margin-bottom: 8px; font: 400 23px Georgia, serif; }
 .admin-panel > .muted { margin-bottom: 18px; }
-.scanner-window { overflow: hidden; min-height: 260px; margin-top: 17px; border: 1px solid #60404f; border-radius: 15px; background: #080708; }
-#amy-qr-reader video { object-fit: cover; border-radius: 12px; }
+.scanner-window { position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; margin-top: 17px; border: 1px solid #60404f; border-radius: 15px; background: #080708; }
+#amy-qr-reader video { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block; }
 #amy-qr-reader__dashboard_section_csr button { min-height: 36px; border: 0; border-radius: 9px; color: white; background: #7a2851; }
 #amy-qr-reader__dashboard_section_swaplink { color: #f9a8d4; }
 .manual-scan { margin-top: 16px; }
