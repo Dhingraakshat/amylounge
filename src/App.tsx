@@ -49,7 +49,7 @@ export default function App() {
   const route = appPath();
   const [createdId, setCreatedId] = useState('');
   const [error, setError] = useState('');
-  const createRequest = useRef<Promise<Pick<Card, 'id' | 'stamps' | 'max_stamps'>> | null>(null);
+  const hasCreatedCardRef = useRef(false);
 
   useEffect(() => {
     if (route.page !== 'home') return;
@@ -59,8 +59,9 @@ export default function App() {
       return;
     }
     if (storedId) localStorage.removeItem(CARD_KEY);
-    createRequest.current ??= api<Pick<Card, 'id' | 'stamps' | 'max_stamps'>>('/api/cards', { method: 'POST' });
-    createRequest.current
+    if (hasCreatedCardRef.current) return;
+    hasCreatedCardRef.current = true;
+    void api<Pick<Card, 'id' | 'stamps' | 'max_stamps'>>('/api/cards', { method: 'POST' })
       .then((card) => {
         localStorage.setItem(CARD_KEY, card.id);
         setCreatedId(card.id);
